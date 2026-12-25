@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ASS: Why We Want What We Want | A book by Navid Moravej</title>
+<meta name="description" content="A forthcoming book on attraction, desire, dating and love, explained through six sciences. Why we want what we want. Be one of the first to read it.">
+<link rel="canonical" href="https://theassbook.net/">
+<meta name="theme-color" content="#211E19">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="THE ASS">
+<meta property="og:title" content="THE ASS: Why We Want What We Want">
+<meta property="og:description" content="The science of attraction, desire, dating and love. A forthcoming book by Navid Moravej. Be one of the first to read it.">
+<meta property="og:url" content="https://theassbook.net/">
+<meta property="og:image" content="https://theassbook.net/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE ASS: Why We Want What We Want">
+<meta name="twitter:description" content="The science of attraction, desire, dating and love. A forthcoming book by Navid Moravej.">
+<meta name="twitter:image" content="https://theassbook.net/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"THE ASS: Why We Want What We Want","alternateName":"THE ASS","description":"Attraction, desire, dating, marriage, and the physiology and psychology of modern love.","inLanguage":"en","url":"https://theassbook.net/","image":"https://theassbook.net/cover.jpg","author":{"@type":"Person","name":"Navid Moravej"},"sameAs":["https://www.instagram.com/the.ass.book/","https://www.youtube.com/@TheAssBook"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*LOCALFONTS*/
+  :root{
+    --cream:#F5F1E6;--cream-deep:#ECE5D4;--ink:#211E19;--ink-soft:#4B453B;
+    --muted:#8A8071;--accent:#9C6240;--line:rgba(33,30,25,0.12);
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --body:'Spectral',Georgia,serif;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--accent);color:var(--cream);}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(245,241,230,0.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s;}
+  .nav.show{transform:translateY(0);border-bottom:1px solid var(--line);}
+  .nav .brand{font-family:var(--serif);font-weight:500;letter-spacing:.18em;font-size:1.05rem;}
+  .nav .brand b{font-weight:600;}
+  .nav a.cta{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:var(--ink);padding:10px 18px;border-radius:40px;text-decoration:none;transition:background .3s;white-space:nowrap;}
+  .nav a.cta:hover{background:var(--accent);}
+
+  .btn{font-family:var(--sans);position:relative;overflow:hidden;display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--cream);background:var(--ink);padding:17px 38px;border-radius:44px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s;box-shadow:0 10px 30px -12px rgba(33,30,25,.5);}
+  .btn:hover{transform:translateY(-3px);background:var(--accent);box-shadow:0 16px 40px -12px rgba(156,98,64,.55);}
+
+  /* --- hero --- */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 70px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;width:100%;}
+  .kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;font-weight:500;}
+  .title{font-family:var(--serif);font-weight:300;line-height:.92;color:var(--ink);}
+  .title .the{display:inline-block;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:.32em;margin-right:.18em;}
+  .title .big{font-size:clamp(4.6rem,11vw,8.6rem);letter-spacing:.06em;}
+  .subtitle{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--ink-soft);margin-top:14px;}
+  .hook{max-width:520px;margin-top:28px;font-size:clamp(1.06rem,1.6vw,1.2rem);color:var(--ink-soft);line-height:1.7;}
+  .hero .btn{margin-top:34px;}
+  .hero-note{font-family:var(--sans);font-size:.76rem;letter-spacing:.04em;color:var(--muted);margin-top:16px;}
+  .cover-frame{display:flex;justify-content:center;}
+  .cover-frame img{width:100%;max-width:340px;height:auto;border-radius:3px;box-shadow:0 40px 80px -30px rgba(33,30,25,.5),0 10px 24px -12px rgba(33,30,25,.3);animation:float 6s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  /* --- name marquee --- */
+  .namestrip{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-deep);overflow:hidden;}
+  .namestrip-label{text-align:center;font-family:var(--sans);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+  .marquee{position:relative;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);}
+  .marquee-track{display:flex;width:max-content;animation:marq 90s linear infinite;}
+  .mitem{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;padding:6px 38px;border-left:1px solid var(--line);}
+  .mbook{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.12;color:var(--ink);}
+  .mauth{font-family:var(--sans);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:7px;}
+  @keyframes marq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .sec-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;text-align:center;margin-bottom:16px;}
+  .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:14px;line-height:1.15;}
+  .sec-sub{font-family:var(--body);text-align:center;color:var(--muted);max-width:620px;margin:0 auto 56px;}
+
+/*NEWCSS*/
+
+  /* --- premise --- */
+  .premise{padding:100px 0;text-align:center;border-top:1px solid var(--line);}
+  .premise h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.8vw,3rem);line-height:1.12;margin:0 auto 28px;max-width:780px;}
+  .premise p{font-size:1.1rem;color:var(--ink-soft);margin:0 auto 20px;max-width:640px;}
+  .premise .em{color:var(--accent);font-style:italic;font-family:var(--serif);font-size:1.18em;}
+
+  /* --- for you if --- */
+  .foryou{padding:100px 0;border-top:1px solid var(--line);background:var(--cream-deep);}
+  .fy-list{max-width:800px;margin:40px auto 0;}
+  .fy-item{display:flex;gap:20px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);font-size:clamp(1.1rem,2.2vw,1.32rem);color:var(--ink-soft);transition:color .35s,padding-left .35s;cursor:pointer;user-select:none;}
+  .fy-item:first-child{border-top:1px solid var(--line);}
+  .fy-item:hover,.fy-item.sel{color:var(--ink);padding-left:14px;}
+  .fy-item .mark{color:var(--accent);flex-shrink:0;transition:transform .35s;}
+  .fy-item.sel .mark{transform:translateX(5px);}
+  .fy-count{font-family:var(--serif);font-style:italic;font-size:clamp(1.18rem,2.5vw,1.55rem);color:var(--accent);text-align:center;margin-top:38px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;}
+  .fy-count.show{opacity:1;transform:none;}
+
+  /* --- 2am search --- */
+  .s2{padding:100px 0;text-align:center;border-top:1px solid var(--line);}
+  .s2-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.8vw,2.6rem);margin-bottom:34px;line-height:1.2;}
+  .s2-bar{display:flex;align-items:center;gap:12px;max-width:610px;margin:0 auto;background:var(--cream-deep);border:1px solid var(--line);border-radius:46px;padding:5px 12px 5px 24px;transition:border-color .3s,box-shadow .3s;}
+  .s2-bar:focus-within{border-color:var(--accent);box-shadow:0 16px 44px -24px rgba(156,98,64,.6);}
+  .s2-bar svg{flex-shrink:0;color:var(--muted);}
+  .s2-bar input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-family:var(--body);font-size:1.05rem;color:var(--ink);padding:14px 0;}
+  .s2-bar input::placeholder{color:var(--muted);}
+  .s2-note{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin:16px auto 0;line-height:1.5;max-width:560px;}
+  .s2-echo{font-family:var(--serif);font-style:italic;font-size:clamp(1.12rem,2.3vw,1.45rem);color:var(--accent);max-width:660px;margin:28px auto 0;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;min-height:1.4em;}
+  .s2-echo.show{opacity:1;transform:none;}
+
+  /* --- science --- */
+  .science{padding:100px 0;border-top:1px solid var(--line);background:var(--cream-deep);}
+  .sci-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .sci-card{background:var(--cream);padding:30px 26px;border-radius:6px;border:1px solid var(--line);}
+  .sci-card .field{font-family:var(--serif);font-size:1.34rem;font-weight:500;margin-bottom:8px;}
+  .sci-card .desc{font-size:.98rem;color:var(--ink-soft);line-height:1.5;}
+  .research-stats{display:flex;justify-content:center;gap:clamp(40px,9vw,90px);flex-wrap:wrap;margin:56px 0 22px;}
+  .rstat{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .rnum{font-family:var(--serif);font-size:clamp(2.4rem,5.5vw,3.4rem);font-weight:500;color:var(--accent);line-height:1;}
+  .rlabel{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .sci-foot{font-family:var(--serif);font-style:italic;text-align:center;font-size:1.12rem;color:var(--muted);max-width:640px;margin:0 auto;}
+
+  /* --- questions --- */
+  .questions{padding:100px 0;text-align:center;border-top:1px solid var(--line);}
+  .q-list{max-width:820px;margin:34px auto 0;display:flex;flex-direction:column;}
+  .q{font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.7rem);color:var(--ink-soft);padding:22px 0;border-bottom:1px solid var(--line);font-style:italic;transition:color .4s;}
+  .q:first-child{border-top:1px solid var(--line);}
+  .q:hover{color:var(--accent);}
+  .q-nudge{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--accent);margin:46px auto 0;max-width:720px;line-height:1.4;}
+
+  /* --- author --- */
+  .author{padding:100px 0;border-top:1px solid var(--line);background:var(--cream-deep);}
+  .author-box{max-width:720px;margin:0 auto;text-align:center;}
+  .author h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.8vw,2.8rem);margin-bottom:22px;}
+  .author p{font-size:1.08rem;color:var(--ink-soft);margin-bottom:18px;}
+  .author-facts{display:flex;justify-content:center;gap:clamp(28px,7vw,70px);flex-wrap:wrap;margin-top:38px;}
+
+  /* --- signup --- */
+  .signup{padding:110px 0 120px;background:var(--ink);color:var(--cream);text-align:center;}
+  .signup h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:18px;line-height:1.1;}
+  .signup p{color:rgba(245,241,230,.75);max-width:540px;margin:0 auto 36px;font-size:1.1rem;line-height:1.7;}
+  .form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .form input[type=email]{font-family:var(--sans);flex:1;min-width:220px;padding:16px 22px;border:1px solid rgba(245,241,230,.3);background:rgba(245,241,230,.06);color:var(--cream);border-radius:44px;font-size:1rem;outline:none;transition:border-color .3s,background .3s;}
+  .form input::placeholder{color:rgba(245,241,230,.5);}
+  .form input:focus{border-color:var(--accent);background:rgba(245,241,230,.1);}
+  .form button{font-family:var(--sans);padding:16px 30px;border:none;background:#F5D547;color:var(--ink);border-radius:44px;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .3s;}
+  .form button:hover{background:var(--cream);transform:translateY(-2px);}
+  .thanks{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--cream);opacity:0;transition:opacity .6s;height:0;overflow:hidden;}
+  .thanks.show{opacity:1;height:auto;margin-top:6px;}
+  .signup .fineprint{font-family:var(--sans);margin-top:24px;font-size:.76rem;letter-spacing:.04em;color:rgba(245,241,230,.45);}
+  .form-err{font-family:var(--sans);color:#E8B4A0;font-size:.86rem;margin-top:14px;min-height:1em;}
+
+  footer{padding:46px 0;text-align:center;background:var(--ink);color:rgba(245,241,230,.55);border-top:1px solid rgba(245,241,230,.1);}
+  footer .f-brand{font-family:var(--serif);letter-spacing:.2em;font-size:.95rem;color:rgba(245,241,230,.8);margin-bottom:10px;}
+  footer .f-sub{font-family:var(--sans);font-size:.82rem;letter-spacing:.02em;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.visible{opacity:1;transform:none;}
+  .d1{transition-delay:.08s;}.d2{transition-delay:.18s;}.d3{transition-delay:.30s;}
+
+  @media(min-width:821px) and (max-width:1000px){.sci-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:820px){
+    .hero{min-height:0;padding:44px 0 56px;text-align:center;}
+    .hero-grid{grid-template-columns:1fr;gap:26px;}
+    .cover-frame{order:-1;}
+    .cover-frame img{max-width:188px;animation:none;}
+    .kicker{margin-bottom:14px;font-size:.64rem;letter-spacing:.3em;}
+    .title .the{font-size:1.2rem;}
+    .title .big{font-size:3.9rem;}
+    .hook{margin:18px auto 0;font-size:1.04rem;}
+    .hero .btn{margin-top:24px;font-size:.72rem;letter-spacing:.13em;padding:16px 24px;white-space:nowrap;}
+    .premise,.foryou,.s2,.science,.questions,.author{padding:72px 0;}
+    .sci-grid{grid-template-columns:1fr;}
+    .mitem{padding:6px 26px;}.mbook{font-size:1.06rem;}.mauth{font-size:.56rem;letter-spacing:.2em;}
+    .nav .brand{font-size:.95rem;}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}.marquee-track,.cover-frame img{animation:none;}}
+</style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="brand">THE <b>ASS</b></div>
+    <a class="cta" href="#signup">Be one of the first</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">A forthcoming book · Navid Moravej</div>
+        <h1 class="title"><span class="the">THE</span> <span class="big">ASS</span></h1>
+        <div class="subtitle">Why We Want What We Want</div>
+        <p class="hook">What you want, who you choose, how you love. Most of it was wired into you before you could choose. This book explains the wiring, for men and for women, through real science.</p>
+        <a class="btn btn-y" href="#signup">Read the Introduction free</a>
+        <div class="hero-note">The book is not out yet. Leave your email and the Introduction opens for you now.</div>
+      </div>
+      <div class="cover-frame"><img src="cover.jpg" alt="Cover of the book THE ASS: Why We Want What We Want, by Navid Moravej" width="439" height="800"></div>
+    </div>
+  </header>
+
+  <!-- NAME MARQUEE -->
+  <section class="namestrip">
+    <div class="namestrip-label">Some of the 4,500+ sources behind it</div>
+    <div class="marquee"><div class="marquee-track" id="mtrack"></div></div>
+  </section>
+
+  <!-- READING ROOM -->
+  <section class="room" id="reading-room">
+    <div class="wrap">
+      <div class="sec-label reveal">The Reading Room</div>
+      <h2 class="sec-title reveal d1">Everybody knows that. Right?</h2>
+      <p class="sec-sub reveal d2">Every week one thing "everybody knows" about love gets tested against the research. Some claims survive. Some die.</p>
+      <div class="room-grid">
+        <a class="room-card room-main reveal d1" href="/reading-room/introduction/">
+          <span class="room-tag">Start here</span>
+          <h3>The Introduction</h3>
+          <p>Why the book is called what it is called, how each chapter tests a claim, and two promises to the reader.</p>
+          <span class="room-go">Read it free</span>
+        </a>
+        <a class="room-card reveal d2" href="/reading-room/women-fall-in-love-first/">
+          <span class="room-tag">Claim tested · Chapter 2</span>
+          <h3>"Women fall in love first."</h3>
+          <p>808 people in love, 33 countries. The men fell first.</p>
+          <span class="room-go">Open</span>
+        </a>
+        <a class="room-card reveal d3" href="/articles/hot-and-cold-slot-machine/">
+          <span class="room-tag">Claim tested · Chapter 6</span>
+          <h3>"Hot and cold means they are not into you."</h3>
+          <p>Why the person who runs warm on Monday and cold on Tuesday is the one you cannot stop thinking about.</p>
+          <span class="room-go">Open</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+/*WATCH*/
+
+  <!-- PREMISE -->
+  <section class="premise">
+    <div class="wrap">
+      <h2 class="reveal">You are not broken. You were shaped, long before you could choose.</h2>
+      <p class="reveal d1">We blame ourselves for feelings we never chose. We blame each other, and say all men are like this, all women are like that. Almost no one stops to ask the one question that matters. Why are we wired this way at all?</p>
+      <p class="reveal d2">This book says the things people only dare to type into a search bar at 2am. It puts them on the table, with no shame and no judgement. Because once you see the wiring, you stop accusing yourself, and you learn how to build a love that <span class="em">actually works</span>.</p>
+    </div>
+  </section>
+
+  <!-- FOR YOU IF -->
+  <section class="foryou">
+    <div class="wrap">
+      <div class="sec-label reveal">Tap the ones that are true</div>
+      <h2 class="sec-title reveal d1">This book is for you if</h2>
+      <div class="fy-list">
+        <div class="fy-item reveal"><span class="mark">&rarr;</span><span>You are single, and quietly afraid to try again.</span></div>
+        <div class="fy-item reveal"><span class="mark">&rarr;</span><span>You are in a relationship, suffering from things you have never said out loud.</span></div>
+        <div class="fy-item reveal"><span class="mark">&rarr;</span><span>You keep repeating the same patterns, and do not know why.</span></div>
+        <div class="fy-item reveal"><span class="mark">&rarr;</span><span>You are drawn to the people who are worst for you.</span></div>
+        <div class="fy-item reveal"><span class="mark">&rarr;</span><span>You are tired of "all men are like this" and "all women are like that."</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2AM SEARCH -->
+  <section class="s2">
+    <div class="wrap">
+      <div class="sec-label reveal">The 2am search bar</div>
+      <h2 class="s2-title reveal d1">The things we only ask when no one is watching.</h2>
+      <div class="s2-bar reveal d2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="s2input" placeholder="Type the thing you would never say out loud..." autocomplete="off" aria-label="Type the thing you would never say out loud">
+      </div>
+      <p class="s2-note reveal d3">Nothing here is saved or sent. This box is only for you.</p>
+      <p class="s2-echo" id="s2echo"></p>
+    </div>
+  </section>
+
+  <!-- SCIENCE -->
+  <section class="science">
+    <div class="wrap">
+      <div class="sec-label reveal">Why you can trust it</div>
+      <h2 class="sec-title reveal d1">Not opinions. Not blame. Evidence.</h2>
+      <p class="sec-sub reveal d2">Six sciences, woven together to explain why we want what we want, and why we cannot admit it.</p>
+      <div class="sci-grid">
+        <div class="sci-card reveal"><div class="field">Evolutionary Psychology</div><div class="desc">Why the wanting is older than you are.</div></div>
+        <div class="sci-card reveal"><div class="field">Evolutionary Physiology</div><div class="desc">A body shaped by a million years of mating.</div></div>
+        <div class="sci-card reveal"><div class="field">Neuroscience</div><div class="desc">What actually fires in the brain when you fall.</div></div>
+        <div class="sci-card reveal"><div class="field">Endocrinology</div><div class="desc">The hormones quietly steering the wheel.</div></div>
+        <div class="sci-card reveal"><div class="field">Psychology</div><div class="desc">The childhood that wrote rules you never read.</div></div>
+        <div class="sci-card reveal"><div class="field">Sociology</div><div class="desc">The rules of culture we forget we are following.</div></div>
+      </div>
+      <div class="research-stats reveal">
+        <div class="rstat"><span class="rnum">4,500+</span><span class="rlabel">Sources gathered</span></div>
+        <div class="rstat"><span class="rnum">3,100+</span><span class="rlabel">Checked one by one</span></div>
+        <div class="rstat"><span class="rnum">6</span><span class="rlabel">Fields</span></div>
+      </div>
+      <p class="sci-foot reveal">Every claim carries its source. When a famous study failed its retest, the book says so.</p>
+    </div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section class="chapters" id="chapters">
+    <div class="wrap">
+      <div class="sec-label reveal">Inside the book</div>
+      <h2 class="sec-title reveal d1">Sixteen chapters. Sixteen things you were never told.</h2>
+      <ol class="ch-list reveal d2">
+        <li>The architecture of desire</li><li>The brain in love</li><li>Why bodies signal what they signal</li><li>The hormone story</li>
+        <li>"Men are visual"</li><li>The market of infinite choice</li><li>Power, money, and what women select for</li><li>The comparison machine</li>
+        <li>AI and modern love</li><li>The unspoken thought</li><li>The childhood blueprint</li><li>Shame, fear, and the masks</li>
+        <li>The bug in the marriage code</li><li>The honesty practice</li><li>Choose your own structure</li><li>Becoming someone who can be honest</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="questions">
+    <div class="wrap">
+      <div class="sec-label reveal">The questions people only ask anonymously</div>
+      <div class="q-list">
+        <div class="q reveal">Why are we drawn to the people who are worst for us?</div>
+        <div class="q reveal">Why did the spark disappear once we got comfortable?</div>
+        <div class="q reveal">Can you love one person and desire another?</div>
+        <div class="q reveal">What are you ashamed to admit that you want?</div>
+      </div>
+      <p class="q-nudge reveal">You are not the only one asking these. There is an honest answer to every one.</p>
+    </div>
+  </section>
+
+/*ARTICLES*/
+  <!-- AUTHOR -->
+  <section class="author" id="author">
+    <div class="wrap author-box">
+      <div class="sec-label reveal">The author</div>
+      <h2 class="reveal d1">Navid Moravej</h2>
+      <p class="reveal d2">Navid Moravej has spent more than 15 years coaching over 3,200 people in more than 50 countries. He is the founder of Booty Center and the author of <em>The Art and Science of Glute Training</em>.</p>
+      <p class="reveal d2">He holds a BSc and an MSc, with continuing education at Harvard Medical School (HMX) and the Stanford Center for Health Education. For this book he gathered more than 4,500 sources across six fields and put what they show in plain words.</p>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="signup" id="signup">
+    <div class="wrap">
+      <h2 class="reveal">Read the Introduction now. Free.</h2>
+      <p class="reveal d1">The book is not out yet. Leave your email and the Reading Room opens: the full Introduction today, one tested claim every week, and the first word when the book lands.</p>
+      <form class="form reveal d2" id="form" action="https://formspree.io/f/xrevjreb" method="POST">
+        <input type="email" id="email" name="email" placeholder="Your email" required aria-label="Your email">
+        <input type="hidden" name="_subject" value="New signup for THE ASS launch list">
+        <button type="submit" id="form-btn">Open the Reading Room</button>
+      </form>
+      <div class="thanks" id="thanks">You are on the list. You will hear first. ✦</div>
+      <div class="form-err" id="formErr"></div>
+      <div class="fineprint reveal d3">No password. No spam. Just the book.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook" target="_blank" rel="noopener">YouTube</a><a href="/articles/">Articles</a></div>
+    <div class="f-brand">THE ASS</div>
+    <div class="f-sub">Why We Want What We Want · Navid Moravej · 2026</div>
+  </footer>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('show',window.scrollY>window.innerHeight*0.6);},{passive:true});
+
+  // episode: load the YouTube player only when tapped
+  document.querySelectorAll('.ep-frame').forEach(b=>b.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+    f.title='THE ASS, episode';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    b.innerHTML='';b.appendChild(f);
+  },{once:true}));
+
+  const signupForm=document.getElementById('form');
+  signupForm.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const btn=document.getElementById('form-btn');const err=document.getElementById('formErr');
+    err.textContent='';btn.disabled=true;btn.textContent='Sending...';
+    try{
+      const res=await fetch(signupForm.action,{method:'POST',body:new FormData(signupForm),headers:{'Accept':'application/json'}});
+      if(res.ok){signupForm.style.display='none';document.getElementById('thanks').classList.add('show');}
+      else{const data=await res.json().catch(()=>({}));err.textContent=(data.errors&&data.errors[0]&&data.errors[0].message)?data.errors[0].message:'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
+    }catch(_){err.textContent='Network error. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
+  });
+
+  const works=[["The Selfish Gene", "Richard Dawkins"], ["The Evolution of Desire", "David Buss"], ["Why We Love", "Helen Fisher"], ["Behave", "Robert Sapolsky"], ["Love and Limerence", "Dorothy Tennov"], ["Attached", "Amir Levine & Rachel Heller"], ["Mating in Captivity", "Esther Perel"], ["The Seven Principles for Making Marriage Work", "John Gottman"], ["Thinking, Fast and Slow", "Daniel Kahneman"], ["Dopamine Nation", "Anna Lembke"], ["The History of Human Marriage", "Edvard Westermarck"], ["Come As You Are", "Emily Nagoski"], ["The All-or-Nothing Marriage", "Eli Finkel"], ["Patterns of Attachment", "Mary Ainsworth"], ["The Mating Mind", "Geoffrey Miller"], ["Sex at Dawn", "Christopher Ryan & Cacilda Jethá"], ["Why Women Have Sex", "Cindy Meston & David Buss"], ["The Evolution of Cooperation", "Robert Axelrod"], ["The Body Keeps the Score", "Bessel van der Kolk"], ["Anatomy of Love", "Helen Fisher"], ["Determined", "Robert Sapolsky"], ["Social Learning Theory", "Albert Bandura"], ["The Evolution of Human Sexuality", "Donald Symons"], ["Hold Me Tight", "Sue Johnson"], ["Sexual Fluidity", "Lisa Diamond"], ["The Paradox of Choice", "Barry Schwartz"], ["Mama's Last Hug", "Frans de Waal"], ["Affective Neuroscience", "Jaak Panksepp"], ["The Course of Love", "Alain de Botton"], ["Scarcity", "Sendhil Mullainathan & Eldar Shafir"], ["Why We Sleep", "Matthew Walker"], ["The Anxious Generation", "Jonathan Haidt"], ["Nonviolent Communication", "Marshall Rosenberg"], ["Nurturing Our Humanity", "Riane Eisler & Douglas Fry"], ["The Five Flirting Styles", "Jeffrey Hall"], ["The Folly of Fools", "Robert Trivers"], ["Insight", "Tasha Eurich"], ["How the Mind Works", "Steven Pinker"], ["The Molecule of More", "Daniel Z. Lieberman & Michael Long"], ["Irresistible", "Adam Alter"]];
+  const mtrack=document.getElementById('mtrack');
+  if(mtrack){const one=works.map(w=>'<span class="mitem"><span class="mbook">'+w[0]+'</span><span class="mauth">'+w[1]+'</span></span>').join('');mtrack.innerHTML=one+one;}
+
+  // 2am search bar (nothing is stored or sent)
+  const s2i=document.getElementById('s2input');const s2e=document.getElementById('s2echo');
+  if(s2i){s2i.addEventListener('input',()=>{
+    if(s2i.value.trim().length>2){s2e.textContent='You are not the only one who has typed something like this. That is exactly what this book is about.';s2e.classList.add('show');}
+    else{s2e.classList.remove('show');}
+  });}
+
+  // for-you-if: tap to tick, with a live count
+  const fyItems=document.querySelectorAll('.fy-item');
+  const fyList=document.querySelector('.fy-list');
+  let fyCount=null;
+  if(fyList){fyCount=document.createElement('div');fyCount.className='fy-count';fyList.after(fyCount);}
+  function updFy(){const n=document.querySelectorAll('.fy-item.sel').length;
+    if(fyCount){if(n>0){fyCount.textContent='You ticked '+n+' of '+fyItems.length+'. This book was written for you.';fyCount.classList.add('show');}else{fyCount.classList.remove('show');}}}
+  fyItems.forEach(it=>it.addEventListener('click',()=>{it.classList.toggle('sel');updFy();}));
+</script>
+</body>
+</html>
