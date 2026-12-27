@@ -54,3 +54,5 @@ footer .f-soc a{font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;te
 footer .f-brand{font-family:var(--serif);letter-spacing:.2em;font-size:.95rem;color:rgba(245,241,230,.8);margin-bottom:10px;}
 footer .f-sub{font-family:var(--sans);font-size:.82rem;}
 @media(max-width:640px){.ep-in{float:none;width:200px;margin:0 auto 30px;}.art{padding:44px 0 70px;}.art p{font-size:1.1rem;}}
+
+.a-in{border-left:3px solid #F4D03F;padding:.2em 0 .2em 1em}.a-in a,.a-next a{color:inherit;text-decoration:underline;text-underline-offset:3px}.a-next{margin-top:2.4em}.thanks a{color:inherit}
