@@ -9,7 +9,7 @@ import shutil
 shutil.rmtree('dist', ignore_errors=True)
 os.makedirs('dist/articles', exist_ok=True)
 for f in glob.glob('static/*'):
-    shutil.copy(f, 'dist/')
+    shutil.copytree(f, 'dist/' + os.path.basename(f)) if os.path.isdir(f) else shutil.copy(f, 'dist/')
 today = (datetime.datetime.utcnow() + datetime.timedelta(hours=14)).date().isoformat()  # latest timezone on earth, so a dated article is never held back
 SHOW_ALL = '--all' in sys.argv
 
@@ -138,6 +138,24 @@ os.makedirs('dist/quiz', exist_ok=True)
 qb = open('quiz.html', encoding='utf8').read(); assert '\u2014' not in qb
 open('dist/quiz/index.html', 'w', encoding='utf8').write(page('Love Myths Quiz: How Many Do You Still Believe?', 'Six things everybody says about love. True or false? A free one minute quiz, with the study behind every answer.', qurl, qb, {"@context": "https://schema.org", "@type": "WebPage", "name": "Love Myths Quiz", "url": qurl}, 'website').replace('(article)', '(quiz)').replace('This is one idea from the book THE ASS. The book is not out yet.', 'The book THE ASS is not out yet.'))
 
+# the chapter book on the home page. Articles find their chapter by themselves, from "Chapter N" in their kicker line.
+CH = json.load(open('chapters.json', encoding='utf8'))
+links = {n: [] for n in range(1, 17)}
+def tie(a, url, word):
+    m = re.search(r'Chapter (\d+)', a.get('kicker', ''))
+    if m: links[int(m.group(1))].append(f'<a href="{url}"><b>{word}</b>{html.escape(a["title"])}</a>')
+for a in rooms: tie(a, f'/reading-room/{a["slug"]}/', 'Read')
+for a in live: tie(a, f'/articles/{a["slug"]}/', 'Read')
+links[6].append('<a href="#watch"><b>Watch</b>The Slot Machine Effect</a>')
+links[10].append('<a href="#watch"><b>Watch</b>Body Count Only Matters for Women?</a>')
+def chapter(i, c):
+    n = i + 1; t, claim, text = (html.escape(x, quote=False) for x in c)
+    nx = f'<button class="bk-next" type="button" data-go="{n % 16 + 1}">' + (f'Next: {html.escape(CH[n][0], quote=False)}' if n < 16 else 'Back to Chapter 1') + ' <span aria-hidden="true">&rarr;</span></button>'
+    return f'''<li class="bk-i" id="chapter-{n}"><h3><button class="bk-h" type="button" aria-expanded="false" aria-controls="cp{n}"><span class="bk-n">{n}</span><span class="bk-t">{t}</span><span class="bk-p" aria-hidden="true"></span></button></h3>
+<div class="bk-page" id="cp{n}"><div class="bk-in"><img src="/ch/{n}.svg" alt="" width="850" height="710" loading="lazy"><div class="bk-k">Chapter {n}</div><div class="bk-tt" aria-hidden="true">{t}</div><p class="bk-c"><span>Everybody says</span> <mark>{claim}</mark></p><p class="bk-x">{text}</p>{'<div class="bk-l">' + ''.join(links[n]) + '</div>' if links[n] else ''}<div class="bk-nav">{nx}</div></div></div></li>'''
+BOOK = open('book_block.html', encoding='utf8').read().replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
+assert '\u2014' not in BOOK
+
 # home page
 t = open('index.tpl.html', encoding='utf8').read()
 home_arts = ''
@@ -145,15 +163,15 @@ if live:
     home_arts = '''  <!-- ARTICLES -->
   <section class="arts" id="articles">
     <div class="wrap">
-      <div class="sec-label reveal">Read</div>
+      <div class="sec-label reveal">Articles</div>
       <h2 class="sec-title reveal d1">Straight answers, with the evidence.</h2>
       <p class="sec-sub reveal d2">Short articles built on the research behind the book.</p>
-      <div class="alist reveal">''' + ''.join(card(a) for a in live[:3]) + '''</div>
+      <div class="alist reveal">''' + ''.join(card(a) for a in live[:6]) + '''</div>
       <p class="arts-all reveal"><a class="soc" href="/articles/">All articles</a></p>
     </div>
   </section>
 '''
-t = t.replace('/*NEWCSS*/', open('new_blocks.css').read()).replace('/*WATCH*/', open('watch_block.html').read()).replace('/*ARTICLES*/', home_arts).replace('/*LOCALFONTS*/\n', '')
+t = t.replace('/*BOOK*/', BOOK).replace('/*NEWCSS*/', open('new_blocks.css').read()).replace('/*WATCH*/', open('watch_block.html').read()).replace('/*ARTICLES*/', home_arts).replace('/*LOCALFONTS*/\n', '')
 assert '\u2014' not in t
 open('dist/index.html', 'w', encoding='utf8').write(t)
 
