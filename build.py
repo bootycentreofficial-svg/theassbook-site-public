@@ -6,6 +6,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://theassbook.net'
 os.chdir(ROOT)
 import shutil
+import xml.dom.minidom
+for f in glob.glob('static/ch/*.svg'): xml.dom.minidom.parse(f)  # a broken drawing stops the build
 shutil.rmtree('dist', ignore_errors=True)
 os.makedirs('dist/articles', exist_ok=True)
 for f in glob.glob('static/*'):
