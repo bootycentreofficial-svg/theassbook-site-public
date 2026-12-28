@@ -327,16 +327,22 @@
   (()=>{
   const st=document.getElementById('bkstage'),bk=document.getElementById('bkbook'),HL=document.getElementById('bkl'),HR=document.getElementById('bkr');
   const src=[...document.querySelectorAll('#bksrc .src')],wide=matchMedia('(min-width:820px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-  const COVER='<button type="button" class="cov" data-go="0" aria-label="Open the book"><img src="cover.jpg" alt="Cover of THE ASS"></button>';
-  let at=-1,busy=false,opened=false;                       // -1 cover, 0 contents, 1..16 chapters
-  const L=n=>n<0?'':src[n].querySelector('.pgl').outerHTML,R=n=>n<0?COVER:src[n].querySelector('.pgr').outerHTML;
+  let at=-1,busy=false;                       // -1 cover, 0 contents, 1..16 chapters
+  const L=n=>n<0?'':src[n].querySelector('.pgl').outerHTML,R=n=>src[Math.max(0,n)].querySelector('.pgr').outerHTML;
   const lines='<div class="blank"></div>';
-  function rest(n){HL.innerHTML=L(n);HR.innerHTML=R(n);st.dataset.at=n<0?'cover':n;st.style.setProperty('--p',n<0?0:n/16);}
+  const T=[...document.querySelectorAll('#bktabs button')],mark=n=>T.forEach((b,i)=>b.classList.toggle('on',i+1===n));
+  function rest(n){mark(n);HL.innerHTML=L(n);HR.innerHTML=R(n);st.dataset.at=n<0?'cover':n;st.style.setProperty('--p',n<0?0:n/16);}
   function go(n){
-    n=Math.max(0,Math.min(16,n));if(busy||n===at)return;const from=at,f=n>at;at=n;opened=true;
-    document.querySelectorAll('.bk-bar [data-step]').forEach(b=>b.disabled=(b.dataset.step<0&&n===0)||(b.dataset.step>0&&n===16));
+    n=Math.max(-1,Math.min(16,n));if(busy||n===at)return;
+    if(at<0||n<0){                                        // the hard cover swings open, or shut
+      if(n<0&&at>0){go(0);return;}
+      const then=n>0?n:0;at=n<0?-1:0;if(calm.matches){rest(at);if(then)go(then);return;}
+      busy=true;HR.innerHTML=R(0);HL.innerHTML=L(0);st.dataset.moving=1;st.dataset.at=at<0?'cover':0;
+      setTimeout(()=>{delete st.dataset.moving;busy=false;rest(at);if(then)go(then);},then?760:1060);return;}
+    const from=at,f=n>at;at=n;mark(n);
+    document.querySelectorAll('.bk-bar [data-step]').forEach(b=>b.disabled=b.dataset.step>0&&n===16);
     if(calm.matches){rest(n);return;}
-    busy=true;const far=Math.abs(n-Math.max(0,from)),c=from<0?2:far<2?1:Math.min(8,2+Math.ceil(far/2)),dur=c>1?520:640,gap=c>1?85:0;
+    busy=true;const far=Math.abs(n-Math.max(0,from)),c=far<2?1:Math.min(8,2+Math.ceil(far/2)),dur=c>1?520:640,gap=c>1?85:0;
     st.dataset.at=n;st.style.setProperty('--p',n/16);
     if(f)HR.innerHTML=R(n);else HL.innerHTML=L(n);         // what waits underneath
     const S=[];
@@ -358,10 +364,10 @@
   let x0=null,y0=0;st.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;swiped=false;});
   addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>42&&Math.abs(d)>Math.abs(e.clientY-y0)*1.4){swiped=true;setTimeout(()=>swiped=false,60);go(at<0?0:at+(d<0?1:-1));}x0=null;});
   st.addEventListener('pointercancel',()=>x0=null);st.addEventListener('dragstart',e=>e.preventDefault());
-  sect.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(at<0?0:at+d);}});
+  sect.addEventListener('keydown',e=>{if(e.target.id==='bkcv'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(0);return;}const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(at<0?0:at+d);}});
   function hash(){const m=location.hash.match(/^#chapter-(\d+)$/);if(!m||!src[m[1]])return false;sect.scrollIntoView();setTimeout(()=>go(Number(m[1])),350);return true;}
   addEventListener('hashchange',hash);rest(-1);
-  if(!hash()){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!opened)go(0);},700);}},{threshold:.6});o.observe(st);}
+  hash();
   })();
   // six lenses
   (()=>{const g=[...document.querySelectorAll('.ln')],t=[...document.querySelectorAll('.lt')];
