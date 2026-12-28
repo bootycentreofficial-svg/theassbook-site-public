@@ -1,0 +1,58 @@
+<style>
+.qz{max-width:640px;margin:0 auto;padding:44px 26px 90px;min-height:74vh}
+.qz-bar{height:5px;background:var(--cream-deep);border-radius:5px;overflow:hidden;margin-bottom:46px}.qz-bar i{display:block;height:100%;width:0;background:#FFD22E;transition:width .4s}
+.qz h1,.qz h2{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.18;color:var(--ink);font-size:clamp(1.85rem,6.4vw,2.7rem);margin-bottom:20px}
+.qz mark{background:#FFD22E;color:var(--ink);padding:.02em .16em;border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qz p{font-family:var(--sans);font-size:1.06rem;line-height:1.6;color:var(--ink-soft);margin-bottom:20px}
+.qz-n{font-size:.86rem!important;color:#6B6356!important;margin-bottom:10px!important}
+.qz-b{font-family:var(--sans);font-weight:600;font-size:1.06rem;display:block;width:100%;padding:18px 24px;margin-top:14px;border-radius:44px;cursor:pointer;color:var(--ink);background:#fff;border:2px solid var(--ink)}
+.qz-b:hover{background:#FFF6CF}.qz-b.go{background:#FFD22E;border-color:#FFD22E}.qz-b.go:hover{background:#F5C518}
+.qz-b:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.qz-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qz-v{font-family:var(--sans);font-weight:600;font-size:1.25rem!important;color:var(--ink)!important;margin-bottom:12px!important}
+.qz-s{font-size:.86rem!important;color:#6B6356!important;border-top:1px solid var(--line);padding-top:14px}
+.qz-score{font-size:1.1rem!important;color:var(--ink)!important}
+[hidden]{display:none!important}
+</style>
+<main class="qz" id="qz">
+<div class="qz-bar" aria-hidden="true"><i id="qbar"></i></div>
+<div id="qbox" aria-live="polite">
+<h1>How many love myths do you <mark>still believe?</mark></h1>
+<p>Six things people say about love. You say true or false. We tell you what the studies found, straight away. It takes about one minute.</p>
+<button class="qz-b go" id="qstart">Start the quiz</button>
+<p class="qz-n" style="margin-top:22px">Free. You see your result without an email.</p>
+</div>
+</main>
+<script>
+(function(){
+var Q=[
+["Women fall in love first.",0,"Men did, by about a month. That's from 808 young adults who were in love when they were asked. But once she was in, she felt it a little stronger.","Bode, Luoto and Kavanagh 2025, Biology of Sex Differences. Ages 18 to 25, all in love, so it may look different for others."],
+["Make-up sex is the best sex.",0,"A hundred and seven newly married couples wrote it down every evening for two weeks. On days with a fight, the sex was less good, not better.","Maxwell and Meltzer 2020, Archives of Sexual Behavior. Young marriages only."],
+["You can tell when somebody is lying to you.",0,"Nearly nobody can. In 206 studies added together, people were right 54 percent of the time. A coin gets 50.","Bond and DePaulo 2006, Personality and Social Psychology Review. Mostly small lies, told in a lab."],
+["On a date, \u201cI'd rather not say\u201d can sound worse than the bad truth.",1,"An empty box gets filled. People were asked who they'd rather date: somebody who admitted something really bad, or somebody who wouldn't answer. Most picked the one who admitted it.","John, Barasz and Norton 2016, PNAS. People chose between made-up profiles, not real dates."],
+["Opposites attract.",0,"Couples match far more than they mix. On schooling, on views, even on how much they drink. Your friend and her opposite are the ones you remember because they're rare.","Horwitz and colleagues 2023, Nature Human Behaviour. A review of 199 studies, all men with women."],
+["Saying \u201cI was wrong\u201d or \u201cI like you\u201d looks braver than it feels.",1,"From the inside it feels weak. From the outside, people see courage. We're much harder on ourselves than on the other person doing the same thing.","Bruk, Scholl and Bless 2018, Journal of Personality and Social Psychology. Mostly imagined situations."]
+];
+var R=[
+["The Hopeless Romantic","You believe the films. It's sweet, and it's expensive. The book was more or less written for you."],
+["The Group Chat Expert","You know a lot about love. Some of it is even true. The rest came from a friend who's been single since 2019."],
+["The Careful One","You smelled most of them. One or two still got in, and those are usually the ones that cost you a Saturday."],
+["The Party Killer","You got nearly everything right. People stop telling you love stories, because you ask who did the study."]
+];
+var box=document.getElementById('qbox'),bar=document.getElementById('qbar'),i=0,s=0;
+function show(h,f){box.innerHTML=h;bar.style.width=(f*100)+'%';window.scrollTo({top:0});var e=box.querySelector('h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true});e.style.outline='none';}}
+function ask(){var q=Q[i];show('<p class="qz-n">Question '+(i+1)+' of '+Q.length+'</p><h2>'+q[0]+'</h2><div class="qz-pair"><button class="qz-b" data-a="1">True</button><button class="qz-b" data-a="0">False</button></div>',i/Q.length);
+box.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){answer(+b.dataset.a)}});}
+function answer(a){var q=Q[i],ok=a===q[1];if(ok)s++;i++;
+show('<p class="qz-n">'+q[0]+'</p><h2><mark>'+(q[1]?'True.':'Myth.')+'</mark></h2><p class="qz-v">'+(ok?'You got it.':'Nearly everybody gets caught by that one.')+'</p><p>'+q[2]+'</p><p class="qz-s">'+q[3]+'</p><button class="qz-b go" id="qn">'+(i<Q.length?'Next':'See my result')+'</button>',i/Q.length);
+document.getElementById('qn').onclick=i<Q.length?ask:result;}
+function result(){var r=R[s<=1?0:s<=3?1:s===4?2:3];
+show('<p class="qz-score">You got '+s+' of '+Q.length+' right. You are</p><h2><mark>'+r[0]+'</mark></h2><p>'+r[1]+'</p><p>The full Introduction to the book THE ASS is free. It starts where this quiz stops.</p><button class="qz-b go" id="qi">Read the Introduction free</button><button class="qz-b" id="qs">Send the quiz to a friend</button><p class="qz-n" id="qm" style="margin-top:20px">This is a game about what you know. It isn\'t a test of your personality.</p>',1);
+document.getElementById('signup').hidden=false;
+document.getElementById('qi').onclick=function(){document.getElementById('signup').scrollIntoView({behavior:'smooth'});document.querySelector('#signup input[type=email]').focus({preventScroll:true})};
+document.getElementById('qs').onclick=function(){var d={title:'How many love myths do you still believe?',text:'I got '+s+' of 6. I am '+r[0]+'. Your turn.',url:'https://theassbook.net/quiz/'};
+if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+' '+d.url).then(function(){document.getElementById('qm').textContent='Copied. Paste it to your friend.'})};}
+document.getElementById('qstart').onclick=ask;
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('signup').hidden=true});
+})();
+</script>

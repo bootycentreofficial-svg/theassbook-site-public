@@ -57,7 +57,7 @@ SIGNUP = '''<section class="signup" id="signup"><div class="wrap">
 <form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open the Introduction</button></form>
 <div class="thanks" id="thanks">You are on the list. ✦ <a href="/reading-room/introduction/">Read the Introduction now &rarr;</a></div><div class="form-err" id="formErr"></div>
 </div></section>
-<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/articles/">Articles</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Why We Want What We Want · Navid Moravej · 2026</div></footer>
+<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Why We Want What We Want · Navid Moravej · 2026</div></footer>
 <script>
 const f=document.getElementById('form');f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('form-btn'),er=document.getElementById('formErr');er.textContent='';b.disabled=true;b.textContent='Sending...';
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}});
@@ -101,6 +101,7 @@ for a in live:
 {ep}
 {text}
 {nxt}
+<p class="a-in">How many love myths do you still believe? <a href="/quiz/">Take the one minute quiz</a>.</p>
 <p class="a-more"><a href="/articles/">&larr; All articles</a></p>
 </div></article>'''
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['description'], "datePublished": a['date'], "dateModified": a['date'], "mainEntityOfPage": url, "image": SITE + "/og.jpg", "author": {"@type": "Person", "name": "Navid Moravej", "url": SITE + "/#author"}, "publisher": {"@type": "Organization", "name": "THE ASS", "url": SITE}, "isPartOf": {"@type": "Book", "name": "THE ASS: Why We Want What We Want"}}
@@ -131,6 +132,12 @@ for a in rooms:
     os.makedirs(f"dist/reading-room/{a['slug']}", exist_ok=True)
     open(f"dist/reading-room/{a['slug']}/index.html", 'w', encoding='utf8').write(page(a['title'], a['description'], url, body, ld).replace('Read the Introduction now. Free.','Be one of the first to read it.').replace('This is one idea from the book THE ASS. The book is not out yet. Leave your email and the full Introduction opens for you now. You also hear first when the book lands.','The book is not out yet. Leave your email and you will know the moment it is, before anyone else.').replace('Open the Introduction','Put me on the list').replace('Free Introduction</a></nav>','Be one of the first</a></nav>').replace(' <a href="/reading-room/introduction/">Read the Introduction now &rarr;</a>','').replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1))
 
+# quiz
+qurl = SITE + '/quiz/'
+os.makedirs('dist/quiz', exist_ok=True)
+qb = open('quiz.html', encoding='utf8').read(); assert '\u2014' not in qb
+open('dist/quiz/index.html', 'w', encoding='utf8').write(page('Love Myths Quiz: How Many Do You Still Believe?', 'Six things everybody says about love. True or false? A free one minute quiz, with the study behind every answer.', qurl, qb, {"@context": "https://schema.org", "@type": "WebPage", "name": "Love Myths Quiz", "url": qurl}, 'website').replace('(article)', '(quiz)').replace('This is one idea from the book THE ASS. The book is not out yet.', 'The book THE ASS is not out yet.'))
+
 # home page
 t = open('index.tpl.html', encoding='utf8').read()
 home_arts = ''
@@ -150,7 +157,7 @@ t = t.replace('/*NEWCSS*/', open('new_blocks.css').read()).replace('/*WATCH*/', 
 assert '\u2014' not in t
 open('dist/index.html', 'w', encoding='utf8').write(t)
 
-urls = [(SITE + '/', today), (SITE + '/articles/', today)] + [(f"{SITE}/articles/{a['slug']}/", a['date']) for a in live]
+urls = [(SITE + '/', today), (SITE + '/articles/', today), (qurl, today)] + [(f"{SITE}/articles/{a['slug']}/", a['date']) for a in live]
 open('dist/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 open('dist/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('built', len(live), 'of', len(arts), 'articles:', [a['slug'] for a in live])
