@@ -171,3 +171,5 @@
   .eps{gap:14px;}.ep2{width:50%;max-width:190px;}.ep2 h3{font-size:1.16rem;}.room-grid{grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce){.bk-i .bk-page{animation:none!important;transition:none;}}
+
+.ep2 .ep-play{left:auto;top:auto;right:12px;bottom:12px;margin:0;width:50px;height:50px;background:#FFD22E;}.ep2 .ep-play::after{border-width:9px 0 9px 15px;}.ep2 .ep-frame:hover .ep-play{background:#ffe06a;}

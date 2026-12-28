@@ -57,7 +57,7 @@ SIGNUP = '''<section class="signup" id="signup"><div class="wrap">
 <form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open the Introduction</button></form>
 <div class="thanks" id="thanks">You are on the list. ✦ <a href="/reading-room/introduction/">Read the Introduction now &rarr;</a></div><div class="form-err" id="formErr"></div>
 </div></section>
-<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Why We Want What We Want · Navid Moravej · 2026</div></footer>
+<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Why We Want What We Want · Navid Moravej · 2026</div></footer>
 <script>
 const f=document.getElementById('form');f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('form-btn'),er=document.getElementById('formErr');er.textContent='';b.disabled=true;b.textContent='Sending...';
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}});
@@ -146,8 +146,18 @@ def tie(a, url, word):
     if m: links[int(m.group(1))].append(f'<a href="{url}"><b>{word}</b>{html.escape(a["title"])}</a>')
 for a in rooms: tie(a, f'/reading-room/{a["slug"]}/', 'Read')
 for a in live: tie(a, f'/articles/{a["slug"]}/', 'Read')
-links[6].append('<a href="#watch"><b>Watch</b>The Slot Machine Effect</a>')
-links[10].append('<a href="#watch"><b>Watch</b>Body Count Only Matters for Women?</a>')
+# episodes: only the ones that are live. Newest first. Add a line to episodes.json and static/epN.jpg, the rest happens here.
+EP = json.load(open('episodes.json', encoding='utf8'))
+for e in EP: links[e['chapter']].append(f'<a href="/watch/#ep{e["n"]}"><b>Watch</b>{html.escape(e["title"])}</a>')
+def ep(e):
+    q = html.escape(e['title'])
+    return f'<div class="ep2" id="ep{e["n"]}"><button class="ep-frame" type="button" data-yt="{e["yt"]}" aria-label="Play episode {e["n"]}, {q}"><img src="/ep{e["n"]}.jpg" alt="Cover of episode {e["n"]}, {q}" loading="lazy" width="540" height="960"><span class="ep-play" aria-hidden="true"></span></button><div class="ep-kicker">Episode {e["n"]} · <a href="/#chapter-{e["chapter"]}">Chapter {e["chapter"]}</a></div><h3>{q}</h3></div>'
+WCSS = '<style>.epg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 26px;margin:34px 0 10px;}.ep2{text-align:center;scroll-margin-top:80px;}.ep-frame{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#211E19;margin-bottom:14px;}.ep-frame img,.ep-frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;}.ep-play{position:absolute;right:12px;bottom:12px;width:50px;height:50px;border-radius:50%;background:#FFD22E;display:grid;place-items:center;}.ep-play::after{content:"";margin-left:5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #211E19;}.ep-kicker{font-family:Inter,sans-serif;font-size:.86rem;margin-bottom:5px;}.ep-kicker a{color:inherit;}.ep2 h3{font-size:1.25rem;line-height:1.2;margin:0;}@media(max-width:520px){.epg{grid-template-columns:1fr 1fr;gap:26px 14px;}.ep2 h3{font-size:1.08rem;}}</style>'
+WJS = "<script>document.querySelectorAll('.ep-frame').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceChildren(f);}));</script>"
+wurl = SITE + '/watch/'
+os.makedirs('dist/watch', exist_ok=True)
+wb = f'<section class="art"><div class="awrap wide">{WCSS}<div class="a-kicker">Watch</div><h1>One idea from the book. One minute.</h1><p class="a-lead">Something everybody says about love, tested against a study. A new one every Sunday and Wednesday.</p><div class="epg">{"".join(map(ep, EP))}</div></div></section>{WJS}'
+open('dist/watch/index.html', 'w', encoding='utf8').write(page('Watch: Love Myths, Tested in One Minute', 'Short videos from the book THE ASS. Something everybody says about love and desire, tested against a real study, in about one minute.', wurl, wb, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Watch | THE ASS", "url": wurl}, 'website').replace('(article)', '(watch)').replace('This is one idea from the book THE ASS. The book is not out yet.', 'The book THE ASS is not out yet.'))
 def chapter(i, c):
     n = i + 1; t, claim, text = (html.escape(x, quote=False) for x in c)
     lk = '<div class="bk-l">' + ''.join(links[n]) + '</div>' if links[n] else ''
@@ -174,11 +184,11 @@ if live:
     </div>
   </section>
 '''
-t = t.replace('/*BOOK*/', BOOK).replace('/*NEWCSS*/', open('new_blocks.css').read()).replace('/*WATCH*/', open('watch_block.html').read()).replace('/*ARTICLES*/', home_arts).replace('/*LOCALFONTS*/\n', '')
+t = t.replace('/*BOOK*/', BOOK).replace('/*NEWCSS*/', open('new_blocks.css').read()).replace('/*WATCH*/', open('watch_block.html').read().replace('/*EPS*/', ''.join(map(ep, EP[:2])))).replace('/*ARTICLES*/', home_arts).replace('/*LOCALFONTS*/\n', '')
 assert '\u2014' not in t
 open('dist/index.html', 'w', encoding='utf8').write(t)
 
-urls = [(SITE + '/', today), (SITE + '/articles/', today), (qurl, today)] + [(f"{SITE}/articles/{a['slug']}/", a['date']) for a in live]
+urls = [(SITE + '/', today), (SITE + '/articles/', today), (qurl, today), (wurl, today)] + [(f"{SITE}/articles/{a['slug']}/", a['date']) for a in live]
 open('dist/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 open('dist/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('built', len(live), 'of', len(arts), 'articles:', [a['slug'] for a in live])
