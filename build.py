@@ -150,10 +150,13 @@ links[6].append('<a href="#watch"><b>Watch</b>The Slot Machine Effect</a>')
 links[10].append('<a href="#watch"><b>Watch</b>Body Count Only Matters for Women?</a>')
 def chapter(i, c):
     n = i + 1; t, claim, text = (html.escape(x, quote=False) for x in c)
-    nx = f'<button class="bk-next" type="button" data-go="{n % 16 + 1}">' + (f'Next: {html.escape(CH[n][0], quote=False)}' if n < 16 else 'Back to Chapter 1') + ' <span aria-hidden="true">&rarr;</span></button>'
-    return f'''<li class="bk-i" id="chapter-{n}"><h3><button class="bk-h" type="button" aria-expanded="false" aria-controls="cp{n}"><span class="bk-n">{n}</span><span class="bk-t">{t}</span><span class="bk-p" aria-hidden="true"></span></button></h3>
-<div class="bk-page" id="cp{n}"><div class="bk-in"><img src="/ch/{n}.svg" alt="" width="850" height="710" loading="lazy"><div class="bk-k">Chapter {n}</div><div class="bk-tt" aria-hidden="true">{t}</div><p class="bk-c"><span>Everybody says</span> <mark>{claim}</mark></p><p class="bk-x">{text}</p>{'<div class="bk-l">' + ''.join(links[n]) + '</div>' if links[n] else ''}<div class="bk-nav">{nx}</div></div></div></li>'''
-BOOK = open('book_block.html', encoding='utf8').read().replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
+    lk = '<div class="bk-l">' + ''.join(links[n]) + '</div>' if links[n] else ''
+    pic = f'<img src="/ch/{n}.svg" alt="" width="850" height="710">'
+    say = f'<p class="bk-c"><span>Everybody says</span> <mark>{claim}</mark></p>'
+    return f'''<article class="src" data-n="{n}"><div class="pgl">{pic}{say}<div class="bk-no">{n * 2 + 2}</div></div>
+<div class="pgr"><div class="bk-pic">{pic}</div><div class="bk-k">Chapter {n}</div><h3 class="bk-tt">{t}</h3><div class="bk-say">{say}</div><p class="bk-x">{text}</p>{lk}<div class="bk-no">{n * 2 + 3}</div></div></article>'''
+def toc(a, b): return f'<ol start="{a}">' + ''.join(f'<li><button type="button" data-go="{n}"><span class="bk-n">{n}</span><span>{html.escape(CH[n-1][0], quote=False)}</span></button></li>' for n in range(a, b + 1)) + '</ol>'
+BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, 8)).replace('/*TOC2*/', toc(9, 16)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
 assert '\u2014' not in BOOK
 
 # home page

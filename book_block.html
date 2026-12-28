@@ -1,9 +1,12 @@
-  <!-- CHAPTERS: the tap-through book -->
+  <!-- CHAPTERS: a book that opens and flips. Every page is in the HTML below; the script only turns them. -->
   <section class="bk" id="chapters">
-    <div class="wrap">
-      <h2 class="bk-title">Sixteen chapters. <mark>Tap one.</mark></h2>
-      <div class="bk-book"><ol class="bk-list">
+    <h2 class="bk-title">Go on. <mark>Open it.</mark></h2>
+    <div class="bk-stage" id="bkstage" data-at="cover">
+      <div class="bk-book" id="bkbook"><div class="hl" id="bkl"></div><div class="hr" id="bkr"></div></div>
+    </div>
+    <div class="bk-bar"><button type="button" data-step="-1" aria-label="Previous page">&larr;</button><button type="button" data-go="0">Contents</button><button type="button" data-lucky="1">Surprise me</button><button type="button" data-step="1" aria-label="Next page">&rarr;</button></div>
+    <div class="bk-src" id="bksrc">
+      <div class="src" data-n="0"><div class="pgl toc"><div class="bk-tt">Contents</div>/*TOC1*/<div class="bk-no">2</div></div><div class="pgr toc"><div class="bk-tt one">Contents</div><div class="one">/*TOC1*/</div><div class="two bk-tt" aria-hidden="true">&nbsp;</div>/*TOC2*/<div class="bk-no">3</div></div></div>
 /*ITEMS*/
-      </ol></div>
     </div>
   </section>
