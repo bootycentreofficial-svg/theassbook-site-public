@@ -206,8 +206,8 @@
 
   <!-- NAME MARQUEE -->
   <section class="namestrip">
-    <div class="namestrip-label">Some of our 4,500+ sources. Read any?</div>
-    <div class="marquee" id="mq0"></div><div class="marquee mq-s" id="mq1"></div><div class="marquee" id="mq2"></div><div class="marquee mq-s" id="mq3"></div>
+    <div class="namestrip-label">Some of the 4,500+ sources behind it</div>
+    <div class="marquee" id="mq"></div>
   </section>
 
 
@@ -320,14 +320,13 @@
     }catch(_){err.textContent='Network error. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
   });
 
-  // the moving sources: every visit draws a new mix from sources.json
+  // the moving sources: one slow line, books and studies in turn, a new order on every visit
   fetch('/sources.json').then(r=>r.json()).then(D=>{
     const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]];}return a;};
-    const st=mix(D.studies).map(x=>[x[0]+' '+x[1],x[2]]);
-    [mix(D.odd),st.slice(0,75),mix(D.books),st.slice(75,150)].forEach((L,n)=>{
-      const box=document.getElementById('mq'+n),t=document.createElement('div');t.className='marquee-track';
-      const add=h=>L.forEach(w=>{const m=document.createElement('span'),b=document.createElement('span'),c=document.createElement('span');m.className='mitem';b.className='mbook';c.className='mauth';b.textContent=w[0];c.textContent=w[1];if(h)m.setAttribute('aria-hidden','true');m.append(b,c);t.append(m);});
-      add(0);add(1);box.append(t);t.style.animationDuration=Math.round(t.scrollWidth/2/[34,24,28,30][n])+'s';});
+    const A=mix(D.books),B=mix(D.odd),L=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(A[i])L.push(A[i]);if(B[i])L.push(B[i]);}
+    const t=document.createElement('div');t.className='marquee-track';
+    [0,1].forEach(h=>L.forEach(w=>{const m=document.createElement('span'),b=document.createElement('span'),c=document.createElement('span');m.className='mitem';b.className='mbook';c.className='mauth';b.textContent=w[0];c.textContent=w[1];if(h)m.setAttribute('aria-hidden','true');m.append(b,c);t.append(m);}));
+    document.getElementById('mq').append(t);t.style.animationDuration=Math.round(t.scrollWidth/2/32)+'s';
   }).catch(()=>{});
 
   // the book: opens, turns, and flips through to the chapter you tapped
