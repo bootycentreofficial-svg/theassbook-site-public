@@ -59,7 +59,7 @@ SIGNUP = '''<section class="signup" id="signup"><div class="wrap">
 <form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open the Introduction</button></form>
 <div class="thanks" id="thanks">You are on the list. ✦ <a href="/reading-room/introduction/">Read the Introduction now &rarr;</a></div><div class="form-err" id="formErr"></div>
 </div></section>
-<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself · Navid Moravej · 2026</div><p class="f-note" style="max-width:560px;margin:14px auto 0;font-size:13px;line-height:1.5;opacity:.7">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p><p class="f-r">© 2026 Navid Moravej. All rights reserved. The cover, the line drawing and everything else here belong to the author. <a href="/rights/">Please don't copy it.</a></p></footer>
+<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself</div><p class="f-note">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p><p class="f-r"><span>© 2026 Navid Moravej. All rights reserved.</span><a href="/rights/">Copyright and Permissions</a></p></footer>
 <script>
 const f=document.getElementById('form');f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('form-btn'),er=document.getElementById('formErr');er.textContent='';b.disabled=true;b.textContent='Sending...';
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}});
@@ -172,15 +172,24 @@ BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1
 assert '\u2014' not in BOOK
 
 # rights page
-rb = '''<section class="art"><div class="awrap"><div class="a-kicker">Rights</div><h1>All of this is somebody's work.</h1>
+rb = '''<section class="art rights"><div class="awrap"><div class="a-kicker">Legal</div><h1>Copyright and Permissions</h1>
 <p class="a-lead">© 2026 Navid Moravej. All rights reserved.</p>
-<p>The cover of THE ASS and the line drawing on it, the chapter drawings, the videos, the text of the book, the articles and the design of this website belong to Navid Moravej.</p>
-<h2>What you can do</h2><p>Share a link. Talk about it. Quote a few lines if you name the book and link to theassbook.net. Share our posts with the share button.</p>
-<h2>What needs a written yes first</h2><p>Copying the cover or the line drawing, or making something that looks like it. Putting any of it on products, prints, clothes, other books, courses, adverts or profiles. Uploading our videos again. Selling any of it. Translating the text. Using any of it to train or feed AI systems. Text and data mining of this website is reserved.</p>
-<h2>Want to use something?</h2><p>Send a message on <a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a>. Say what, where and for how long.</p>
-<p>The studies and books that we name belong to the people who wrote them. We only say what they found.</p></div></section>'''
+<h2>Ownership</h2><p>Unless stated otherwise, all content published under the title THE ASS is the property of Navid Moravej. This includes the book and its text, the cover design, the line drawing, the chapter illustrations, the videos, the articles, and the design of this website.</p>
+<h2>Permitted use</h2><p>The following does not require permission:</p>
+<ul><li>Linking to any page of this website.</li><li>Sharing our posts and videos through the share function of each platform.</li><li>Quoting short passages for review, commentary, teaching or news reporting, with credit to THE ASS by Navid Moravej and a link to theassbook.net.</li></ul>
+<h2>Use that requires written permission</h2>
+<ul><li>Reproducing or adapting the cover design, the line drawing or the illustrations.</li><li>Using any of the content on merchandise or prints, in advertising, or in other books, courses or products.</li><li>Republishing or re-uploading the text, the articles or the videos, in full or in substantial part.</li><li>Translating the book or the articles for publication.</li></ul>
+<h2>Text and data mining</h2><p>All rights are reserved for text and data mining, including the use of this content to train or develop artificial intelligence systems.</p>
+<h2>Permission requests</h2><p>Please send requests to <a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">@the.ass.book on Instagram</a>. Include the material you would like to use, the purpose, the format and the period of use.</p>
+<h2>Third-party works</h2><p>Studies, books and other works cited here remain the property of their respective authors and publishers. They are cited for reference only, and no endorsement is implied.</p>
+<p class="r-date">Last updated: January 2027</p></div></section>'''
 os.makedirs('dist/rights', exist_ok=True)
-open('dist/rights/index.html', 'w', encoding='utf8').write(page('Rights: who owns the cover, the drawing and the text', '© 2026 Navid Moravej. All rights reserved. What you can share from THE ASS, and what needs a written yes.', SITE + '/rights/', rb, {"@context": "https://schema.org", "@type": "WebPage", "name": "Rights", "url": SITE + '/rights/'}, 'website'))
+open('dist/rights/index.html', 'w', encoding='utf8').write(page('Copyright and Permissions', '© 2026 Navid Moravej. All rights reserved. Permitted use of THE ASS and how to request permission.', SITE + '/rights/', rb, {"@context": "https://schema.org", "@type": "WebPage", "name": "Copyright and Permissions", "url": SITE + '/rights/'}, 'website'))
+
+# RIGHTS_NO_CTA: a legal page carries no sign-up box
+_r = open('dist/rights/index.html', encoding='utf8').read()
+_k = _r.index('This is one idea from the book'); _a = _r.rindex('<section', 0, _k); _e = _r.index('</section>', _k) + 10
+open('dist/rights/index.html', 'w', encoding='utf8').write(_r[:_a] + _r[_e:])
 
 # home page
 t = open('index.tpl.html', encoding='utf8').read()
