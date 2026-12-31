@@ -142,7 +142,7 @@ open('dist/quiz/index.html', 'w', encoding='utf8').write(page('Love Myths Quiz: 
 
 # the chapter book on the home page. Articles find their chapter by themselves, from "Chapter N" in their kicker line.
 CH = json.load(open('chapters.json', encoding='utf8'))
-links = {n: [] for n in range(1, 17)}
+links = {n: [] for n in range(1, 21)}
 def tie(a, url, word):
     m = re.search(r'Chapter (\d+)', a.get('kicker', ''))
     if m: links[int(m.group(1))].append(f'<a href="{url}"><b>{word}</b>{html.escape(a["title"])}</a>')
@@ -168,7 +168,7 @@ def chapter(i, c):
     return f'''<article class="src" data-n="{n}"><div class="pgl">{pic}{say}<div class="bk-no">{n * 2 + 2}</div></div>
 <div class="pgr"><div class="bk-pic">{pic}</div><div class="bk-k">Chapter {n}</div><h3 class="bk-tt">{t}</h3><div class="bk-say">{say}</div><p class="bk-x">{text}</p>{lk}<div class="bk-no">{n * 2 + 3}</div></div></article>'''
 def toc(a, b): return f'<ol start="{a}">' + ''.join(f'<li><button type="button" data-go="{n}"><span class="bk-n">{n}</span><span>{html.escape(CH[n-1][0], quote=False)}</span></button></li>' for n in range(a, b + 1)) + '</ol>'
-BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, 8)).replace('/*TOC2*/', toc(9, 16)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
+BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, 10)).replace('/*TOC2*/', toc(11, 20)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
 assert '\u2014' not in BOOK
 
 # home page
