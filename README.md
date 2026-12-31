@@ -1,6 +1,6 @@
 # theassbook.net
 
-Website for the book THE ASS: Why We Want What We Want, by Navid Moravej.
+Website for the book THE ASS: Everything Nobody Told You About Love, Sex, People, and Yourself, by Navid Moravej.
 
 - `index.tpl.html`, `new_blocks.css`, `watch_block.html`: the home page.
 - `articles_src/*.md`: one file per article.
