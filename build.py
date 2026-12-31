@@ -59,7 +59,7 @@ SIGNUP = '''<section class="signup" id="signup"><div class="wrap">
 <form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open the Introduction</button></form>
 <div class="thanks" id="thanks">You are on the list. ✦ <a href="/reading-room/introduction/">Read the Introduction now &rarr;</a></div><div class="form-err" id="formErr"></div>
 </div></section>
-<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself · Navid Moravej · 2026</div><p class="f-note" style="max-width:560px;margin:14px auto 0;font-size:13px;line-height:1.5;opacity:.7">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p></footer>
+<footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself · Navid Moravej · 2026</div><p class="f-note" style="max-width:560px;margin:14px auto 0;font-size:13px;line-height:1.5;opacity:.7">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p><p class="f-r">© 2026 Navid Moravej. All rights reserved. The cover, the line drawing and everything else here belong to the author. <a href="/rights/">Please don't copy it.</a></p></footer>
 <script>
 const f=document.getElementById('form');f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('form-btn'),er=document.getElementById('formErr');er.textContent='';b.disabled=true;b.textContent='Sending...';
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open the Introduction';}});
@@ -170,6 +170,17 @@ def chapter(i, c):
 def toc(a, b): return f'<ol start="{a}">' + ''.join(f'<li><button type="button" data-go="{n}"><span class="bk-n">{n}</span><span>{html.escape(CH[n-1][0], quote=False)}</span></button></li>' for n in range(a, b + 1)) + '</ol>'
 BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, 10)).replace('/*TOC2*/', toc(11, 20)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
 assert '\u2014' not in BOOK
+
+# rights page
+rb = '''<section class="art"><div class="awrap"><div class="a-kicker">Rights</div><h1>All of this is somebody's work.</h1>
+<p class="a-lead">© 2026 Navid Moravej. All rights reserved.</p>
+<p>The cover of THE ASS and the line drawing on it, the chapter drawings, the videos, the text of the book, the articles and the design of this website belong to Navid Moravej.</p>
+<h2>What you can do</h2><p>Share a link. Talk about it. Quote a few lines if you name the book and link to theassbook.net. Share our posts with the share button.</p>
+<h2>What needs a written yes first</h2><p>Copying the cover or the line drawing, or making something that looks like it. Putting any of it on products, prints, clothes, other books, courses, adverts or profiles. Uploading our videos again. Selling any of it. Translating the text. Using any of it to train or feed AI systems. Text and data mining of this website is reserved.</p>
+<h2>Want to use something?</h2><p>Send a message on <a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a>. Say what, where and for how long.</p>
+<p>The studies and books that we name belong to the people who wrote them. We only say what they found.</p></div></section>'''
+os.makedirs('dist/rights', exist_ok=True)
+open('dist/rights/index.html', 'w', encoding='utf8').write(page('Rights: who owns the cover, the drawing and the text', '© 2026 Navid Moravej. All rights reserved. What you can share from THE ASS, and what needs a written yes.', SITE + '/rights/', rb, {"@context": "https://schema.org", "@type": "WebPage", "name": "Rights", "url": SITE + '/rights/'}, 'website'))
 
 # home page
 t = open('index.tpl.html', encoding='utf8').read()

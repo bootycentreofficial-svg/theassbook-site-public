@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE ASS: Everything Nobody Told You About Love, Sex, People, and Yourself | A book by Navid Moravej</title>
 <meta name="description" content="A forthcoming book on attraction, desire, dating and love, explained through six sciences. Everything nobody told you about love, sex, people, and yourself. Be one of the first to read it.">
-<link rel="canonical" href="https://theassbook.net/">
+<meta name="author" content="Navid Moravej"><meta name="copyright" content="© 2026 Navid Moravej. All rights reserved."><meta name="tdm-reservation" content="1"><meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"><link rel="canonical" href="https://theassbook.net/">
 <meta name="theme-color" content="#211E19">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="The science of attraction, desire, dating and love. A forthcoming book by Navid Moravej.">
 <meta name="twitter:image" content="https://theassbook.net/og.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Book","name":"THE ASS: Everything Nobody Told You About Love, Sex, People, and Yourself","alternateName":"THE ASS","description":"Attraction, dating, marriage, money, power, habit and anger: what everybody knows about people, tested against the research.","inLanguage":"en","url":"https://theassbook.net/","image":"https://theassbook.net/cover.jpg","author":{"@type":"Person","name":"Navid Moravej"},"sameAs":["https://www.instagram.com/the.ass.book/","https://www.youtube.com/@TheAssBook"]}
+{"@context":"https://schema.org","@type":"Book","name":"THE ASS: Everything Nobody Told You About Love, Sex, People, and Yourself","alternateName":"THE ASS","description":"Attraction, dating, marriage, money, power, habit and anger: what everybody knows about people, tested against the research.","inLanguage":"en","url":"https://theassbook.net/","image":"https://theassbook.net/cover.jpg","author":{"@type":"Person","name":"Navid Moravej"},"copyrightHolder":{"@type":"Person","name":"Navid Moravej"},"copyrightYear":2026,"copyrightNotice":"© 2026 Navid Moravej. All rights reserved.","sameAs":["https://www.instagram.com/the.ass.book/","https://www.youtube.com/@TheAssBook"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
   .mitem{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;padding:6px 38px;border-left:1px solid var(--line);}
   .mbook{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.12;color:var(--ink);}
   .mauth{font-family:var(--sans);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:7px;}
-  @keyframes marq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes marq{from{transform:translateX(-50%);}to{transform:translateX(0);}}
 
   .sec-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;text-align:center;margin-bottom:16px;}
   .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:14px;line-height:1.15;}
@@ -206,8 +206,8 @@
 
   <!-- NAME MARQUEE -->
   <section class="namestrip">
-    <div class="namestrip-label">Some of the 4,500+ sources behind it</div>
-    <div class="marquee"><div class="marquee-track" id="mtrack"></div></div>
+    <div class="namestrip-label">Some of our 4,500+ sources. Read any?</div>
+    <div class="marquee" id="mq0"></div><div class="marquee mq-s" id="mq1"></div><div class="marquee" id="mq2"></div><div class="marquee mq-s" id="mq3"></div>
   </section>
 
 
@@ -290,6 +290,7 @@
     <div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div>
     <div class="f-brand">THE ASS</div>
     <div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself · Navid Moravej · 2026</div><p class="f-note" style="max-width:560px;margin:14px auto 0;font-size:13px;line-height:1.5;opacity:.7">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p>
+    <p class="f-r">© 2026 Navid Moravej. All rights reserved. The cover, the line drawing and everything else here belong to the author. <a href="/rights/">Please don't copy it.</a></p>
   </footer>
 
 <script>
@@ -319,9 +320,15 @@
     }catch(_){err.textContent='Network error. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
   });
 
-  const works=[["The Selfish Gene", "Richard Dawkins"], ["The Evolution of Desire", "David Buss"], ["Why We Love", "Helen Fisher"], ["Behave", "Robert Sapolsky"], ["Love and Limerence", "Dorothy Tennov"], ["Attached", "Amir Levine & Rachel Heller"], ["Mating in Captivity", "Esther Perel"], ["The Seven Principles for Making Marriage Work", "John Gottman"], ["Thinking, Fast and Slow", "Daniel Kahneman"], ["Dopamine Nation", "Anna Lembke"], ["The History of Human Marriage", "Edvard Westermarck"], ["Come As You Are", "Emily Nagoski"], ["The All-or-Nothing Marriage", "Eli Finkel"], ["Patterns of Attachment", "Mary Ainsworth"], ["The Mating Mind", "Geoffrey Miller"], ["Sex at Dawn", "Christopher Ryan & Cacilda Jethá"], ["Why Women Have Sex", "Cindy Meston & David Buss"], ["The Evolution of Cooperation", "Robert Axelrod"], ["The Body Keeps the Score", "Bessel van der Kolk"], ["Anatomy of Love", "Helen Fisher"], ["Determined", "Robert Sapolsky"], ["Social Learning Theory", "Albert Bandura"], ["The Evolution of Human Sexuality", "Donald Symons"], ["Hold Me Tight", "Sue Johnson"], ["Sexual Fluidity", "Lisa Diamond"], ["The Paradox of Choice", "Barry Schwartz"], ["Mama's Last Hug", "Frans de Waal"], ["Affective Neuroscience", "Jaak Panksepp"], ["The Course of Love", "Alain de Botton"], ["Scarcity", "Sendhil Mullainathan & Eldar Shafir"], ["Why We Sleep", "Matthew Walker"], ["The Anxious Generation", "Jonathan Haidt"], ["Nonviolent Communication", "Marshall Rosenberg"], ["Nurturing Our Humanity", "Riane Eisler & Douglas Fry"], ["The Five Flirting Styles", "Jeffrey Hall"], ["The Folly of Fools", "Robert Trivers"], ["Insight", "Tasha Eurich"], ["How the Mind Works", "Steven Pinker"], ["The Molecule of More", "Daniel Z. Lieberman & Michael Long"], ["Irresistible", "Adam Alter"]];
-  const mtrack=document.getElementById('mtrack');
-  if(mtrack){const one=works.map(w=>'<span class="mitem"><span class="mbook">'+w[0]+'</span><span class="mauth">'+w[1]+'</span></span>').join('');mtrack.innerHTML=one+one;}
+  // the moving sources: every visit draws a new mix from sources.json
+  fetch('/sources.json').then(r=>r.json()).then(D=>{
+    const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]];}return a;};
+    const st=mix(D.studies).map(x=>[x[0]+' '+x[1],x[2]]);
+    [mix(D.odd),st.slice(0,75),mix(D.books),st.slice(75,150)].forEach((L,n)=>{
+      const box=document.getElementById('mq'+n),t=document.createElement('div');t.className='marquee-track';
+      const add=h=>L.forEach(w=>{const m=document.createElement('span'),b=document.createElement('span'),c=document.createElement('span');m.className='mitem';b.className='mbook';c.className='mauth';b.textContent=w[0];c.textContent=w[1];if(h)m.setAttribute('aria-hidden','true');m.append(b,c);t.append(m);});
+      add(0);add(1);box.append(t);t.style.animationDuration=Math.round(t.scrollWidth/2/[34,24,28,30][n])+'s';});
+  }).catch(()=>{});
 
   // the book: opens, turns, and flips through to the chapter you tapped
   (()=>{
@@ -331,7 +338,12 @@
   const L=n=>n<0?'':src[n].querySelector('.pgl').outerHTML,R=n=>src[Math.max(0,n)].querySelector('.pgr').outerHTML;
   const lines='<div class="blank"></div>';
   const T=[...document.querySelectorAll('#bktabs button')],mark=n=>T.forEach((b,i)=>b.classList.toggle('on',i+1===n));
-  function rest(n){mark(n);HL.innerHTML=L(n);HR.innerHTML=R(n);st.dataset.at=n<0?'cover':n;st.style.setProperty('--p',n<0?0:n/20);}
+  // nothing may run over the edge of a page: shrink the text of a page until it fits above the page number
+  const fit=()=>bk.querySelectorAll('.pgr:not(.toc),.pgl:not(.toc)').forEach(p=>{const no=p.querySelector('.bk-no');if(!no||!p.clientHeight)return;let k=1;p.style.setProperty('--k',1);
+    const low=()=>{let b=0;for(const c of p.children)if(c!==no&&c.offsetHeight)b=Math.max(b,c.offsetTop+c.offsetHeight);return b;};
+    const end=p.clientHeight-parseFloat(getComputedStyle(p).paddingBottom)+1;while(low()>end&&k>.62){k-=.03;p.style.setProperty('--k',k);}});
+  addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+  function rest(n){mark(n);HL.innerHTML=L(n);HR.innerHTML=R(n);fit();st.dataset.at=n<0?'cover':n;st.style.setProperty('--p',n<0?0:n/20);}
   function go(n){
     n=Math.max(-1,Math.min(20,n));if(busy||n===at)return;
     if(at<0||n<0){                                        // the hard cover swings open, or shut
@@ -344,14 +356,14 @@
     if(calm.matches){rest(n);return;}
     busy=true;const far=Math.abs(n-Math.max(0,from)),c=far<2?1:Math.min(8,2+Math.ceil(far/2)),dur=c>1?520:640,gap=c>1?85:0;
     st.dataset.at=n;st.style.setProperty('--p',n/20);
-    if(f)HR.innerHTML=R(n);else HL.innerHTML=L(n);         // what waits underneath
+    if(f)HR.innerHTML=R(n);else HL.innerHTML=L(n);fit();   // what waits underneath
     const S=[];
     for(let i=0;i<c;i++){
       const s=document.createElement('div');s.className='sheet';s.setAttribute('aria-hidden','true');
       const front=f?(i===0?R(from):lines):(i===c-1?R(n):lines),back=f?(i===c-1?L(n):lines):(i===0?L(from):lines);
       s.innerHTML='<div class="ff">'+front+'</div><div class="fb">'+(wide.matches?back:lines)+'</div>';
       const z=(f?c-i:i+1)*.7,A='rotateY(0deg) translateZ('+z+'px)',B='rotateY(-180deg) translateZ('+z+'px)',M='rotateY(-90deg) translateZ('+z+'px)';
-      bk.appendChild(s);
+      bk.appendChild(s);fit();
       S.push(s.animate([{transform:f?A:B},{transform:M,offset:.5},{transform:f?B:A}],{duration:dur,delay:i*gap,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both'}).finished.then(()=>s));
     }
     Promise.all(S).then(a=>{rest(n);a.forEach(s=>s.remove());busy=false;});
