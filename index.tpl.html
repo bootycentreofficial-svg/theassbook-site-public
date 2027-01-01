@@ -179,6 +179,7 @@
     .nav .brand{font-size:.95rem;}
   }
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}.marquee-track,.cover-frame img{animation:none;}}
+.thanks a{color:#F5D547;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -186,7 +187,7 @@
   <nav class="nav" id="nav">
     <a class="brand" href="#top">THE <b>ASS</b></a>
     <div class="nav-l"><a href="#chapters">Chapters</a><a href="#watch">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div>
-    <a class="cta" href="#signup">Free Introduction</a>
+    <a class="cta" href="#signup">Chapter 1, free</a>
   </nav>
 
   <!-- HERO -->
@@ -197,8 +198,8 @@
         <h1 class="title"><span class="the">THE</span> <span class="big">ASS</span></h1>
         <div class="subtitle">Everything Nobody Told You About Love, Sex, People, and Yourself</div>
         <p class="hook">What everybody knows about love, tested against the research. Some of it survives. Some of it dies.</p>
-        <a class="btn btn-y" href="#signup">Read the Introduction free</a>
-        <div class="hero-note">The book is not out yet. The Introduction is.</div>
+        <a class="btn btn-y" href="#signup">Read Chapter 1 free</a>
+        <div class="hero-note">The book isn't out yet. Chapter 1 is.</div>
       </div>
       <div class="cover-frame"><img src="cover.jpg" alt="Cover of the book THE ASS: Everything Nobody Told You About Love, Sex, People, and Yourself, by Navid Moravej" width="439" height="800"></div>
     </div>
@@ -273,16 +274,16 @@
   <!-- SIGNUP -->
   <section class="signup" id="signup">
     <div class="wrap">
-      <h2 class="reveal">Read the Introduction now. Free.</h2>
-      <p class="reveal d1">The book is not out yet. Leave your email and the Reading Room opens: the full Introduction today, one tested claim every week, and the first word when the book lands.</p>
+      <h2 class="reveal">Chapter 1, free. Today.</h2>
+      <p class="reveal d1">The book isn't out yet. Leave your email and the whole first chapter opens now. After that you get one piece of the book every second Friday, only by mail.</p>
       <form class="form reveal d2" id="form" action="https://formspree.io/f/xrevjreb" method="POST">
         <input type="email" id="email" name="email" placeholder="Your email" required aria-label="Your email">
         <input type="hidden" name="_subject" value="New signup for THE ASS launch list">
-        <button type="submit" id="form-btn">Open the Reading Room</button>
+        <button type="submit" id="form-btn">Open Chapter 1</button>
       </form>
-      <div class="thanks" id="thanks">You are on the list. You will hear first. ✦</div>
+      <div class="thanks" id="thanks">You're in. ✦ <a href="/reading-room/chapter-1/">Read Chapter 1 now &rarr;</a><br>Look in your inbox as well. It may be hiding under Promotions.</div>
       <div class="form-err" id="formErr"></div>
-      <div class="fineprint reveal d3">No password. No spam. Just the book.</div>
+      <div class="fineprint reveal d3">No password, no spam. Reply "stop" and you're off the list.</div>
     </div>
   </section>
 
@@ -316,8 +317,8 @@
     try{
       const res=await fetch(signupForm.action,{method:'POST',body:new FormData(signupForm),headers:{'Accept':'application/json'}});
       if(res.ok){signupForm.style.display='none';document.getElementById('thanks').classList.add('show');}
-      else{const data=await res.json().catch(()=>({}));err.textContent=(data.errors&&data.errors[0]&&data.errors[0].message)?data.errors[0].message:'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
-    }catch(_){err.textContent='Network error. Please try again.';btn.disabled=false;btn.textContent='Put me on the list';}
+      else{const data=await res.json().catch(()=>({}));err.textContent=(data.errors&&data.errors[0]&&data.errors[0].message)?data.errors[0].message:'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Open Chapter 1';}
+    }catch(_){err.textContent='Network error. Please try again.';btn.disabled=false;btn.textContent='Open Chapter 1';}
   });
 
   // the moving sources: one slow line, books and studies in turn, a new order on every visit

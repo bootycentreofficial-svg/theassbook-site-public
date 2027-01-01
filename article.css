@@ -68,3 +68,5 @@ footer .f-sub{max-width:460px;margin:0 auto;line-height:1.55;}
 .rights h2{font-size:1.45rem;margin:38px 0 12px;}.rights h1{font-size:clamp(2.1rem,6vw,3rem);}.rights p,.rights li{font-size:1.05rem;}.rights ul{padding-left:20px;margin:0 0 22px;}.rights li{margin-bottom:9px;}.rights .r-date{margin-top:44px;font-family:var(--sans);font-size:.8rem;color:var(--muted);}
 .rights a{color:var(--accent);text-underline-offset:3px;}
 @media(max-width:480px){footer .f-soc{gap:12px 16px;}footer .f-soc a{letter-spacing:.12em;font-size:.68rem;}}
+
+.c1 h3{font-family:Spectral,Georgia,serif;font-weight:500;font-size:1.35em;line-height:1.3;margin:2.2em 0 .6em}.c1 sup{line-height:0;font-size:.68em}.c1 sup a{text-decoration:none;padding:0 2px}.c1n{font-size:.82em;line-height:1.5;padding-left:1.8em;overflow-wrap:anywhere}.c1n li{margin:0 0 .6em}
