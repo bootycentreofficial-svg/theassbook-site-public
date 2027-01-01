@@ -180,7 +180,7 @@ rb = '''<section class="art rights"><div class="awrap"><div class="a-kicker">Leg
 <h2>Use that requires written permission</h2>
 <ul><li>Reproducing or adapting the cover design, the line drawing or the illustrations.</li><li>Using any of the content on merchandise or prints, in advertising, or in other books, courses or products.</li><li>Republishing or re-uploading the text, the articles or the videos, in full or in substantial part.</li><li>Translating the book or the articles for publication.</li></ul>
 <h2>Text and data mining</h2><p>All rights are reserved for text and data mining, including the use of this content to train or develop artificial intelligence systems.</p>
-<h2>Permission requests</h2><p>Please send requests to <a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">@the.ass.book on Instagram</a>. Include the material you would like to use, the purpose, the format and the period of use.</p>
+<h2>Permission requests</h2><p>Please send requests to <a href="mailto:rights@theassbook.net">rights@theassbook.net</a>. Include the material you would like to use, the purpose, the format and the period of use.</p>
 <h2>Third-party works</h2><p>Studies, books and other works cited here remain the property of their respective authors and publishers. They are cited for reference only, and no endorsement is implied.</p>
 <p class="r-date">Last updated: January 2027</p></div></section>'''
 os.makedirs('dist/rights', exist_ok=True)
