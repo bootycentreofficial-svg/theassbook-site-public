@@ -151,7 +151,8 @@ open('dist/quiz/index.html', 'w', encoding='utf8').write(page('Love Myths Quiz: 
 
 # the chapter book on the home page. Articles find their chapter by themselves, from "Chapter N" in their kicker line.
 CH = json.load(open('chapters.json', encoding='utf8'))
-links = {n: [] for n in range(1, 21)}
+NCH = len(CH)
+links = {n: [] for n in range(1, NCH + 1)}
 def tie(a, url, word):
     m = re.search(r'Chapter (\d+)', a.get('kicker', ''))
     if m: links[int(m.group(1))].append(f'<a href="{url}"><b>{word}</b>{html.escape(a["title"])}</a>')
@@ -183,7 +184,9 @@ def chapter(i, c):
     return f'''<article class="src" data-n="{n}"><div class="pgl">{pic}{say}<div class="bk-no">{n * 2 + 2}</div></div>
 <div class="pgr"><div class="bk-pic">{pic}</div><div class="bk-k">Chapter {n}</div><h3 class="bk-tt">{t}</h3><div class="bk-say">{say}</div><p class="bk-x">{text}</p>{lk}<div class="bk-no">{n * 2 + 3}</div></div></article>'''
 def toc(a, b): return f'<ol start="{a}">' + ''.join(f'<li><button type="button" data-go="{n}"><span class="bk-n">{n}</span><span>{html.escape(CH[n-1][0], quote=False)}</span></button></li>' for n in range(a, b + 1)) + '</ol>'
-BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, 10)).replace('/*TOC2*/', toc(11, 20)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)))
+BI = '<a href="/back.jpg" target="_blank" rel="noopener" aria-label="Back cover, open it big"><img src="/back.jpg" alt="Back cover of THE ASS: Of course you turned it round. Everybody does." width="878" height="1600"></a>'
+BACK = f'''<article class="src" data-n="{NCH + 1}"><div class="pgl bkc">{BI}</div><div class="pgr bkc"><div class="one">{BI}</div><div class="two"><h3 class="bk-tt">Of course you turned it round.</h3><p class="bk-x">Everybody does. The book isn't out yet, but there's something to read already, and it's free.</p><a class="bk-b" href="#signup">Get the free read</a></div></div></article>'''
+BOOK = open('book_block.html', encoding='utf8').read().replace('/*TOC1*/', toc(1, (NCH + 1) // 2)).replace('/*TOC2*/', toc((NCH + 1) // 2 + 1, NCH)).replace('/*ITEMS*/', '\n'.join(chapter(i, c) for i, c in enumerate(CH)) + BACK).replace('/*BACKN*/', str(NCH + 1))
 assert '\u2014' not in BOOK
 
 # rights page
