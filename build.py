@@ -54,18 +54,18 @@ live = [a for a in arts if SHOW_ALL or a['date'] <= today]
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">'
 ACSS = open('article.css', encoding='utf8').read()
 SIGNUP = '''<section class="signup" id="signup"><div class="wrap">
-<h2>Chapter 1, free. Today.</h2>
-<p>The book isn't out yet. Leave your email and the whole first chapter opens now. After that you get one piece of the book every second Friday, only by mail.</p>
-<form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open Chapter 1</button></form>
-<div class="thanks" id="thanks">You're in. ✦ <a href="/reading-room/chapter-1/">Read Chapter 1 now &rarr;</a><br>Look in your inbox as well. It may be hiding under Promotions.</div><div class="form-err" id="formErr"></div>
+<h2>The Caveman Didn't Do It</h2>
+<p>A free little read: twelve things that you've been told about men, women and love, and what anybody's really found. Leave your email and it opens now. After that you get one new piece every second Friday, only by mail.</p>
+<form class="form" id="form" action="https://formspree.io/f/xrevjreb" method="POST"><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><input type="hidden" name="_subject" value="New signup for THE ASS launch list (article)"><button type="submit" id="form-btn">Open it now, free</button></form>
+<div class="thanks" id="thanks">You're in. ✦ <a href="/reading-room/the-caveman/">Read it now &rarr;</a><br>Look in your inbox as well. It may be hiding under Promotions.</div><div class="form-err" id="formErr"></div>
 </div></section>
 <footer><div class="f-soc"><a href="https://www.instagram.com/the.ass.book/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheAssBook?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a><a href="/watch/">Watch</a><a href="/articles/">Articles</a><a href="/quiz/">Quiz</a></div><div class="f-brand">THE ASS</div><div class="f-sub">Everything Nobody Told You About Love, Sex, People, and Yourself</div><p class="f-note">Good to know: studies show averages, not rules. Every couple is different, and what works is what the two of you agree on. This isn't professional advice. If you're afraid of your partner, please talk to somebody you trust or to a local help line.</p><p class="f-r"><span>© 2026 Navid Moravej. All rights reserved.</span><a href="/rights/">Copyright and Permissions</a></p></footer>
 <script>
 const f=document.getElementById('form');f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('form-btn'),er=document.getElementById('formErr');er.textContent='';b.disabled=true;b.textContent='Sending...';
-try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open Chapter 1';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open Chapter 1';}});
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(r.ok){f.style.display='none';document.getElementById('thanks').classList.add('show');}else{er.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Open it now, free';}}catch(_){er.textContent='Network error. Please try again.';b.disabled=false;b.textContent='Open it now, free';}});
 document.querySelectorAll('.ep-frame').forEach(b=>b.addEventListener('click',()=>{const i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';i.title='THE ASS, episode';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;b.innerHTML='';b.appendChild(i);},{once:true}));
 </script>'''
-TOP = '<nav class="anav"><a class="brand" href="/">THE <b>ASS</b></a><a class="cta" href="#signup">Chapter 1, free</a></nav>'
+TOP = '<nav class="anav"><a class="brand" href="/">THE <b>ASS</b></a><a class="cta" href="#signup">Free read</a></nav>'
 
 def page(title, desc, url, body, ld, ogtype='article'):
     return f'''<!DOCTYPE html>
@@ -134,14 +134,14 @@ for a in rooms:
     os.makedirs(f"dist/reading-room/{a['slug']}", exist_ok=True)
     open(f"dist/reading-room/{a['slug']}/index.html", 'w', encoding='utf8').write(page(a['title'], a['description'], url, body, ld).replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1))
 
-# Chapter 1: opens after the sign-up. Not in the menu, not in the sitemap, not for search engines.
-c1 = open('chapter1.html', encoding='utf8').read(); assert '\u2014' not in c1
-os.makedirs('dist/reading-room/chapter-1', exist_ok=True)
-c1url = SITE + '/reading-room/chapter-1/'
-c1body = '<article class="art c1"><div class="awrap"><div class="a-kicker">The Reading Room · Chapter 1</div><h1>The architecture of desire</h1><div class="a-by">From the book THE ASS, by Navid Moravej · the whole chapter, about 30 minutes</div>' + c1 + '<p class="a-in">That was the first of twenty. Send this page to somebody who still believes in the caveman, or watch the short films: <a href="/watch/">Watch</a>.</p></div></article>'
-c1p = page('Chapter 1: The architecture of desire', 'The whole first chapter of THE ASS.', c1url, c1body, {"@context": "https://schema.org", "@type": "WebPage", "name": "Chapter 1", "url": c1url}).replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
-c1p = re.sub(r'<section class="signup".*?</section>', '', c1p, flags=re.S).replace('<a class="cta" href="#signup">Chapter 1, free</a>', '').replace("const f=document.getElementById('form');f.addEventListener", "const f=document.getElementById('form');if(f)f.addEventListener")
-open('dist/reading-room/chapter-1/index.html', 'w', encoding='utf8').write(c1p)
+# Free gift (not a chapter, so the final book stays free to change): opens after the sign-up. Not in the menu, not in the sitemap, not for search engines.
+c1 = open('gift.html', encoding='utf8').read(); assert '\u2014' not in c1
+os.makedirs('dist/reading-room/the-caveman', exist_ok=True)
+c1url = SITE + '/reading-room/the-caveman/'
+c1body = '<article class="art c1"><div class="awrap"><div class="a-kicker">A free little read</div><h1>The Caveman Didn\'t Do It</h1><div class="a-by">Twelve things you\'ve been told about love · by Navid Moravej, author of THE ASS · about 10 minutes</div>' + c1 + '<p class="a-in">These pieces come from the work on the book THE ASS. It\'s still being written, so the final book may look different. Send this page to somebody who still believes in the caveman, or watch the short films: <a href="/watch/">Watch</a>.</p></div></article>'
+c1p = page("The Caveman Didn't Do It", "A free little read by the author of THE ASS.", c1url, c1body, {"@context": "https://schema.org", "@type": "WebPage", "name": "The Caveman Didn't Do It", "url": c1url}).replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
+c1p = re.sub(r'<section class="signup".*?</section>', '', c1p, flags=re.S).replace('<a class="cta" href="#signup">Free read</a>', '').replace("const f=document.getElementById('form');f.addEventListener", "const f=document.getElementById('form');if(f)f.addEventListener")
+open('dist/reading-room/the-caveman/index.html', 'w', encoding='utf8').write(c1p)
 
 # quiz
 qurl = SITE + '/quiz/'
@@ -203,7 +203,7 @@ open('dist/rights/index.html', 'w', encoding='utf8').write(page('Copyright and P
 
 # RIGHTS_NO_CTA: a legal page carries no sign-up box
 _r = open('dist/rights/index.html', encoding='utf8').read()
-_k = _r.index("The book isn't out yet. Leave your email"); _a = _r.rindex('<section', 0, _k); _e = _r.index('</section>', _k) + 10
+_k = _r.index('id="signup"'); _a = _r.rindex('<section', 0, _k); _e = _r.index('</section>', _k) + 10
 open('dist/rights/index.html', 'w', encoding='utf8').write(_r[:_a] + _r[_e:])
 
 # home page
