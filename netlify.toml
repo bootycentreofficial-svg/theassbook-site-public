@@ -1,6 +1,7 @@
 [build]
   command = "python3 build.py"
   publish = "dist"
+  ignore = "exit 0"
 
 [[headers]]
   for = "/*"

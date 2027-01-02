@@ -1,0 +1,33 @@
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 build.py
+      - name: Put the built site on the gh-pages branch
+        run: |
+          touch dist/.nojekyll
+          echo theassbook.net > dist/CNAME
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add /tmp/pages -B gh-pages origin/gh-pages
+          rsync -a --delete --exclude .git dist/ /tmp/pages/
+          cd /tmp/pages
+          git add -A
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Website update"
+          git push origin gh-pages
